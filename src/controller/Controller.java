@@ -136,7 +136,7 @@ public class Controller {
         else if (playersQty == 4) this.maxVotes = 16;
         else this.maxVotes = 17;
     }
-    
+
     /*
      * ============================================
      * =============== Turn methods ===============
@@ -149,7 +149,7 @@ public class Controller {
      * {@code false} otherwise
      */
     private boolean canEndTurn() { return this.chosenColumn != null && !data.isKhanPending(currentPlayer); }
-    
+
     /**
      * Verify if the match can be saved right now.
      * Saving is only permitted immediately before the active player starts their turn
@@ -196,7 +196,7 @@ public class Controller {
         if (this.ended || total == 0) {
             return false;
         }
-        
+
         if (!canEndTurn()) return false;
 
         if (endGameConditionsMet() && !this.endRoundToFinalTurn) {
@@ -341,7 +341,7 @@ public class Controller {
      */
     public boolean confirmMove() {
         if (this.pendingMoveNodeId == null) return false;
-        
+
         String target = this.pendingMoveNodeId;
         this.pendingMoveNodeId = null;
         boolean moved = createMoveAction(target);
@@ -399,14 +399,14 @@ public class Controller {
      * @return {@code int} index of the current player
      */
     public int getCurrentPlayerIndex() { return this.currentPlayer; }
-    
+
     /**
      * Get the color of the player from its index
      * @param playerInd {@code int} index of the player that you want to get the color
      * @return {@code PlayerColor} of that player, {@code PlayerColor.BLUE} as default
      */
     public PlayerColor getPlayerColor(int playerInd) { return data.getPlayerColor(playerInd); }
-    
+
     /**
      * Get the column chosen by the current player in this turn
      * @return {@code ColumnColor} of the confirmed column, {@code null} if the turn has not started
@@ -458,14 +458,14 @@ public class Controller {
      * {@code TributePosition.VIRTUAL.ordinal()} position with the virtual amount of that treasure
      */
     public int[] getCurrentPlayerTreasure(TreasureType type) { return data.getPlayerTreasure(this.currentPlayer, type); }
-    
+
     /**
      * Get how many votes a player have at that time
      * @param playerInd {@code int} index of the player
      * @return {@code int} amount of votes that the player has at the moment
      */
     public int getPlayerVotes(int playerInd) { return data.getPlayerVotes(playerInd); }
-        
+
     /**
      * Get current node id of the player
      * @param playerInd {@code int} index of the player that you want to check
@@ -699,7 +699,7 @@ public class Controller {
             this.finalScores[i] = data.calculatePlayerTotalScore(i);
         }
     }
-    
+
     /**
      * Get bonus card of a trading post
      * @param nodeId {@code String} of the DoubleNode or CentralNode
