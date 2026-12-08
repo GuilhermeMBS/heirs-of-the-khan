@@ -31,7 +31,7 @@ A desktop Java adaptation of the board game **Heirs of the Khan** (*Herdeiros do
 
 ### End of Match & Persistence
 * **End-of-Game Scoring (`WinnerFrame`):** Triggers the final round when all cities are conquered or the vote track reaches the player-count threshold (`10 / 14 / 16 / 17`). Computes final scores combining **political votes**, **regional yurt influence** (including conquered cities and column upgrade multipliers), and **Secret Counselor points**, with options to start a **New Match** or **Exit**.
-* **Plain-Text ASCII Save & Load (`GameStateLoader`):** Saves and restores full match state in human-readable US-ASCII `.txt` files using `JFileChooser`. In accordance with course rules, the Save button is automatically enabled only between turns (before the active player begins their turn).
+* **Plain-Text ASCII Save & Load (`GameStateLoader`):** Saves and restores full match state in human-readable US-ASCII `.txt` files using `JFileChooser`. Players can save a match to any directory on their computer with any filename and load it back later at any time. In accordance with course rules, the Save button is automatically enabled only between turns (immediately before the active player begins their turn).
 
 ---
 
@@ -65,6 +65,7 @@ The project strictly follows **MVC** plus a dedicated persistence layer (`loader
 ```text
 .
 ├── assets/                   # Board, heir sheets, city tiles, upgrades, icons, and counselor cards
+├── saves/                    # Optional predefined test save files (.txt); freely removable or expandable
 ├── src/
 │   ├── Main.java             # Application entry point (launches InitialSetupFrame on EDT)
 │   ├── controller/
@@ -123,6 +124,11 @@ From the command line (project root):
 javac -d bin src/Main.java src/model/*.java src/controller/*.java src/loader/*.java src/view/*.java
 java -cp bin Main
 ```
+
+### Saving & Loading Matches
+* **Saving:** Before confirming an action column at the start of a player's turn, click **Save Match (.txt)** to open the file chooser and save the match as a plain-text `.txt` file anywhere on your computer.
+* **Loading:** On the initial setup screen, click **Continue Saved Match (.txt)** and browse to any previously saved `.txt` file on your machine.
+* **Predefined Test Saves:** The `saves/` folder contains a few predefined test saves so you can try loading an in-progress match right away. These files are strictly optional and can be freely deleted, replaced, or expanded with your own saves.
 
 ### Running the Unit Tests
 Run `tests/model/RunTests.java` as a **JUnit 4 Test** inside Eclipse to execute all 8 test classes covering board topology, movement, yurt jumping, player boards, actions, cards, and Observer notifications.
